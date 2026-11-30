@@ -6,6 +6,9 @@ on:
         types: closed
         paths: 
             - 's3PR.tf'
+permissions:
+    id-token: write
+    contents: read
 jobs: 
     terraform:
         name: To Authenticate OIDC and then Run Terraform
