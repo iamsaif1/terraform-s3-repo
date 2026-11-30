@@ -6,6 +6,7 @@ on:
         types: closed
         paths: 
             - 's3PR.tf'
+            - '.github/workflows/s3-PR.yml'
 permissions:
     id-token: write
     contents: read
