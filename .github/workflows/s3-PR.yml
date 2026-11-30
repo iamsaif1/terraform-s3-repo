@@ -1,0 +1,44 @@
+name: To deploy s3 bucket via feature branch and when PR is merged into main
+on:
+    pull_request:
+        branches:
+            - main
+        types: closed
+        paths: 
+            - 's3PR.tf'
+jobs: 
+    terraform:
+        name: To Authenticate OIDC and then Run Terraform
+        runs-on: ubuntu-latest
+        steps:
+            - name: Checkout Repo
+              uses: actions/checkout@v4
+
+            - name: AWS OIDC Authentication
+              uses: aws-actions/configure-aws-credentials@v4
+              with:
+                aws-region: ${{ secrets.AWS_REGION }}
+                role-to-assume: ${{ secrets.AWS_IAM_ROLE }}
+            
+            - name: Verify OIDC
+              run: aws sts get-caller-identity
+
+            - name: Set-Up Terraform
+              uses: hashicorp/setup-terraform@v3
+              with:
+                terraform_version: 1.0.3
+            
+            - name: Terraform Format Check
+              run: terraform fmt -check
+            
+            - name: Terraform Init
+              run: terraform init
+
+            - name: Terraform Validate
+              run: terraform validate
+            
+            - name: Terraform Plan
+              run: terraform plan
+            
+            - name: Terraform Apply
+              run: terraform apply
