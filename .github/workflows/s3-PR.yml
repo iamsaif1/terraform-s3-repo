@@ -10,7 +10,6 @@ on:
         paths: 
             - 's3PR.tf'
             - '.github/workflows/s3-PR.yml'
-            - 'variables.tf'
 permissions:
     id-token: write
     contents: read

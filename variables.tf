@@ -13,7 +13,7 @@ variable "project_name" {
 variable "environment" {
   description = "Environment identifier (e.g. dev, prod)"
   type        = string
-  default     = "Prod"
+  default     = "prod"
 }
 
 variable "bucket_name_prefix" {
