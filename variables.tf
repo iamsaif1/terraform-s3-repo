@@ -7,7 +7,7 @@ variable "aws_region" {
 variable "project_name" {
   description = "The name of the project, used for resource naming and tagging"
   type        = string
-  default     = "PR-s3"
+  default     = "pr-s3"
 }
 
 variable "environment" {
@@ -19,5 +19,5 @@ variable "environment" {
 variable "bucket_name_prefix" {
   description = "Prefix for the S3 bucket name"
   type        = string
-  default     = "saif-PR-s3"
+  default     = "saif-pr-s3"
 }
