@@ -1,0 +1,54 @@
+name: S3 creation
+on:
+    push:
+        branches:
+            - main
+    pull_request:
+        branches:
+            - s3
+        types: closed
+        paths: 
+            - 'terraform-test/**'
+            - .github/workflows/test.yml
+jobs:
+    terraform-s3:
+        name: S3 Bucket Creation
+        runs-on: ubuntu-latest
+        steps:
+            - name: Checkout Repo
+              uses: actions/checkout@v3
+
+            - name: OIDC Authentication
+              uses: aws-actions/configure-aws-credentials@v4
+              with:
+                role-to-assume: ${{ secrets.AWS_IAM_ROLE }}
+                aws-region: ${{ secrets.AWS_REGION }}
+            
+            - name: Verify AWS Credentials
+              run: aws sts get-caller-identity
+
+            - name: Terraform setup
+              uses: hashicorp/setup-terraformv@v3
+              with:
+                terraform_version: 1.0.3
+
+            - name: Terraform Init
+              working-directory: ./terraform-test
+              run: terraform init
+
+            - name: Terraform Format Check
+              working-directory: ./terraform-test
+              run: terraform fmt -check
+
+            - name: Terraform Validate
+              working-directory: ./terraform-test
+              run: terraform validate
+
+            - name: Terraform Plan
+              working-directory: ./terraform-test
+              run: terraform plan
+            
+            - name: Terraform Apply
+              working-directory: ./terraform-test
+              run: terraform apply -auto-approve
+            
