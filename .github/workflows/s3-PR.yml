@@ -1,8 +1,8 @@
 name: To deploy s3 bucket via feature branch and when PR is merged into main
 on:
-    push:
-        branches:
-            - main
+    #push:
+        #branches:
+            #- main
     pull_request:
         branches:
             - main
